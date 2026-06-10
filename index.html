@@ -1,299 +1,154 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Dasharath Yadav | Full Stack Java Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dasharath Yadav - Java Backend Developer skilled in Spring Boot, REST APIs, JWT, Hibernate, MySQL, Microservices, and Banking/FinTech production support." />
+    <title>Dasharath Yadav | Java Backend Developer</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: #0a0a0a;
-            color: #fff;
-            overflow-x: hidden;
-            position: relative;
-        }
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            z-index: -2;
-            animation: backgroundSlideshow 20s infinite ease-in-out;
-        }
+        body { font-family: 'Poppins', sans-serif; background: #0a0a0a; color: #fff; overflow-x: hidden; position: relative; }
+        body::before { content: ''; position: fixed; inset: 0; background-size: cover; background-position: center; background-attachment: fixed; z-index: -2; animation: backgroundSlideshow 20s infinite ease-in-out; }
         @keyframes backgroundSlideshow {
-            0% {
-                background-image:
-                    linear-gradient(135deg, rgba(10,10,10,0.90), rgba(30,20,60,0.90)),
-                    url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1920&q=90');
-                opacity: 1;
-            }
-            30% {
-                background-image:
-                    linear-gradient(135deg, rgba(10,10,10,0.90), rgba(30,20,60,0.90)),
-                    url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1920&q=90');
-                opacity: 1;
-            }
-            35% { opacity: 0.7; }
-            40% {
-                background-image:
-                    linear-gradient(135deg, rgba(10,10,10,0.90), rgba(30,20,60,0.90)),
-                    url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=90');
-                opacity: 1;
-            }
-            65% {
-                background-image:
-                    linear-gradient(135deg, rgba(10,10,10,0.90), rgba(30,20,60,0.90)),
-                    url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=90');
-                opacity: 1;
-            }
-            70% { opacity: 0.7; }
-            75% {
-                background-image:
-                    linear-gradient(135deg, rgba(10,10,10,0.90), rgba(30,20,60,0.90)),
-                    url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=90');
-                opacity: 1;
-            }
-            95% {
-                background-image:
-                    linear-gradient(135deg, rgba(10,10,10,0.90), rgba(30,20,60,0.90)),
-                    url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=90');
-                opacity: 1;
-            }
-            100% { opacity: 0.7; }
+            0%, 30% { background-image: linear-gradient(135deg, rgba(10,10,10,0.90), rgba(30,20,60,0.90)), url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1920&q=90'); opacity: 1; }
+            35%, 70%, 100% { opacity: 0.7; }
+            40%, 65% { background-image: linear-gradient(135deg, rgba(10,10,10,0.90), rgba(30,20,60,0.90)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=90'); opacity: 1; }
+            75%, 95% { background-image: linear-gradient(135deg, rgba(10,10,10,0.90), rgba(30,20,60,0.90)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=90'); opacity: 1; }
         }
-        body::after {
-            content: '';
-            position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%;
-            background:
-                repeating-linear-gradient(
-                    90deg,
-                    transparent,
-                    transparent 2px,
-                    rgba(255,211,105,0.02) 2px,
-                    rgba(255,211,105,0.02) 4px
-                );
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .bg-animation { position: fixed; top:0; left:0; width:100%; height:100%; z-index:-1; opacity:0.15; }
-        .bg-animation span { position:absolute; background: radial-gradient(circle, rgba(255,211,105,0.4), transparent); border-radius:50%; animation: float 20s infinite ease-in-out; filter: blur(40px); }
-        .bg-animation span:nth-child(1) { width:300px; height:300px; top:10%; left:10%; animation-delay:0s; }
-        .bg-animation span:nth-child(2) { width:400px; height:400px; top:60%; left:70%; animation-delay:3s; }
-        .bg-animation span:nth-child(3) { width:250px; height:250px; top:40%; left:50%; animation-delay:6s; }
-        .bg-animation span:nth-child(4) { width:350px; height:350px; top:80%; left:20%; animation-delay:9s; }
-        @keyframes float {
-            0%,100% { transform: translate(0,0) scale(1); }
-            25% { transform: translate(50px,-50px) scale(1.1); }
-            50% { transform: translate(-30px,30px) scale(0.9); }
-            75% { transform: translate(40px,40px) scale(1.05); }
-        }
-
-        nav {
-            position: fixed; top: 0; width:100%; padding:20px 8%;
-            display:flex; justify-content:space-between; align-items:center;
-            backdrop-filter: blur(20px) saturate(180%);
-            background: rgba(10,10,10,0.85);
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            z-index: 1000; box-shadow: 0 4px 30px rgba(0,0,0,0.5);
-        }
-        .logo { font-size:28px; font-weight:800; background: linear-gradient(45deg,#ffd369,#ff9e53); -webkit-background-clip:text; -webkit-text-fill-color:transparent; cursor:pointer; }
-        .nav-links { display:flex; }
-        .nav-links a { color:#fff; text-decoration:none; margin-left:35px; font-weight:500; transition: all 0.3s; position:relative; }
-        .nav-links a::after { content:''; position:absolute; bottom:-5px; left:0; width:0; height:2px; background:#ffd369; transition:0.3s; }
-        .nav-links a:hover::after { width:100%; }
-
-        .menu-toggle { display:none; flex-direction:column; cursor:pointer; gap:5px; }
-        .menu-toggle span { width:25px; height:3px; background:#ffd369; transition:0.3s; border-radius:2px; }
+        body::after { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,211,105,0.02) 2px, rgba(255,211,105,0.02) 4px); z-index: -1; pointer-events: none; }
+        .bg-animation { position: fixed; inset: 0; z-index: -1; opacity: 0.15; }
+        .bg-animation span { position: absolute; background: radial-gradient(circle, rgba(255,211,105,0.4), transparent); border-radius: 50%; animation: float 20s infinite ease-in-out; filter: blur(40px); }
+        .bg-animation span:nth-child(1) { width: 300px; height: 300px; top: 10%; left: 10%; animation-delay: 0s; }
+        .bg-animation span:nth-child(2) { width: 400px; height: 400px; top: 60%; left: 70%; animation-delay: 3s; }
+        .bg-animation span:nth-child(3) { width: 250px; height: 250px; top: 40%; left: 50%; animation-delay: 6s; }
+        .bg-animation span:nth-child(4) { width: 350px; height: 350px; top: 80%; left: 20%; animation-delay: 9s; }
+        @keyframes float { 0%, 100% { transform: translate(0,0) scale(1); } 25% { transform: translate(50px,-50px) scale(1.1); } 50% { transform: translate(-30px,30px) scale(0.9); } 75% { transform: translate(40px,40px) scale(1.05); } }
+        nav { position: fixed; top: 0; width: 100%; padding: 20px 8%; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(20px) saturate(180%); background: rgba(10,10,10,0.85); border-bottom: 1px solid rgba(255,255,255,0.08); z-index: 1000; box-shadow: 0 4px 30px rgba(0,0,0,0.5); }
+        .logo { font-size: 28px; font-weight: 800; background: linear-gradient(45deg,#ffd369,#ff9e53); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
+        .nav-links { display: flex; }
+        .nav-links a { color: #fff; text-decoration: none; margin-left: 35px; font-weight: 500; transition: all 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #ffd369; transition: 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .menu-toggle { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+        .menu-toggle span { width: 25px; height: 3px; background: #ffd369; transition: 0.3s; border-radius: 2px; }
         .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(8px,8px); }
-        .menu-toggle.active span:nth-child(2) { opacity:0; }
+        .menu-toggle.active span:nth-child(2) { opacity: 0; }
         .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px,-7px); }
-
-        .hero { min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:0 8%; animation: fadeIn 1.5s ease; }
-        .hero-content h1 { font-size:72px; font-weight:800; margin-bottom:10px; background: linear-gradient(45deg,#fff,#ffd369); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-        .hero-content .subtitle { font-size:24px; color:#ffd369; font-weight:600; margin-bottom:15px; }
-        .hero-content p { font-size:18px; opacity:0.9; max-width:800px; margin:0 auto 30px; line-height:1.8; }
-        .cta-buttons { display:flex; gap:20px; justify-content:center; margin-top:40px; }
-        .btn { padding:15px 35px; border-radius:50px; text-decoration:none; font-weight:600; transition:all 0.3s; display:inline-flex; align-items:center; gap:10px; }
-        .btn-primary { background: linear-gradient(45deg,#ffd369,#ff9e53); color:#000; }
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8%; animation: fadeIn 1.5s ease; }
+        .hero-content h1 { font-size: 72px; font-weight: 800; margin-bottom: 10px; background: linear-gradient(45deg,#fff,#ffd369); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-content .subtitle { font-size: 24px; color: #ffd369; font-weight: 600; margin-bottom: 15px; }
+        .hero-content p { font-size: 18px; opacity: 0.9; max-width: 900px; margin: 0 auto 30px; line-height: 1.8; }
+        .cta-buttons { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 40px; }
+        .btn { padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s; display: inline-flex; align-items: center; gap: 10px; }
+        .btn-primary { background: linear-gradient(45deg,#ffd369,#ff9e53); color: #000; }
         .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255,211,105,0.4); }
-        .btn-secondary { background:transparent; border:2px solid #ffd369; color:#ffd369; }
-        .btn-secondary:hover { background:#ffd369; color:#000; }
-
-        .section { max-width:1200px; margin:80px auto; padding:20px 8%; }
-        .section-title { font-size:42px; font-weight:700; margin-bottom:50px; text-align:center; position:relative; }
-        .section-title::after { content:''; display:block; width:100px; height:4px; background: linear-gradient(45deg,#ffd369,#ff9e53); margin:20px auto 0; border-radius:2px; }
-
-        .about-content { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
-        .about-text h3 { font-size:28px; margin-bottom:20px; color:#ffd369; }
-        .about-text p { line-height:1.8; margin-bottom:15px; opacity:0.9; }
-        .highlight-box { background: rgba(255,211,105,0.1); border-left:4px solid #ffd369; padding:20px; margin:20px 0; border-radius:8px; }
-
-        .stats-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:20px; }
-        .stat-card { background: rgba(255,255,255,0.05); padding:25px; border-radius:15px; text-align:center; border:1px solid rgba(255,255,255,0.1); }
-        .stat-card h4 { font-size:36px; color:#ffd369; margin-bottom:10px; }
-        .stat-card p { opacity:0.8; }
-
-        .experience-card { background: rgba(255,255,255,0.05); padding:40px; border-radius:20px; border:1px solid rgba(255,255,255,0.1); margin-bottom:30px; backdrop-filter: blur(10px); }
-        .experience-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px; }
-        .experience-header h3 { font-size:26px; color:#ffd369; margin-bottom:5px; }
-        .company { font-size:18px; opacity:0.9; margin-bottom:10px; }
-        .duration { background: rgba(255,211,105,0.2); padding:8px 15px; border-radius:20px; font-size:14px; color:#ffd369; }
-
-        .experience-card ul { list-style:none; padding-left:0; }
-        .experience-card ul li { padding-left:25px; margin-bottom:12px; position:relative; line-height:1.6; }
-        .experience-card ul li::before { content:'▹'; position:absolute; left:0; color:#ffd369; font-size:20px; }
-
-        .skills-container { display:grid; grid-template-columns: repeat(auto-fit, minmax(320px,1fr)); gap:25px; }
-        .skill-category { background: rgba(255,255,255,0.05); padding:30px; border-radius:20px; border:1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
-        .skill-category h3 { font-size:20px; margin-bottom:20px; color:#ffd369; display:flex; align-items:center; gap:10px; }
-        .skill-category i { font-size:22px; }
-        .skill-tags { display:flex; flex-wrap:wrap; gap:12px; }
-        .skill-tag {
-            background: linear-gradient(135deg, rgba(255,211,105,0.2), rgba(255,158,83,0.15));
-            padding:10px 18px; border-radius:20px; font-size:14px; font-weight:600; border:1.5px solid rgba(255,211,105,0.4);
-            transition: all 0.3s ease; white-space:nowrap; line-height:1.4; color:#ffe8b3; box-shadow: 0 2px 8px rgba(255,211,105,0.1);
-        }
-        .skill-tag:hover {
-            background: linear-gradient(135deg, rgba(255,211,105,0.35), rgba(255,158,83,0.25));
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 5px 15px rgba(255,211,105,0.3);
-            border-color: rgba(255,211,105,0.6);
-            color:#fff;
-        }
-
-        .projects-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(350px,1fr)); gap:30px; }
-        .project-card { background: rgba(255,255,255,0.05); padding:35px; border-radius:20px; border:1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); transition: all 0.3s; position:relative; overflow:hidden; }
-        .project-card::before { content:''; position:absolute; top:0; left:0; width:100%; height:4px; background: linear-gradient(90deg,#ffd369,#ff9e53); transform:scaleX(0); transition:0.3s; }
-        .project-card:hover::before { transform:scaleX(1); }
+        .btn-secondary { background: transparent; border: 2px solid #ffd369; color: #ffd369; }
+        .btn-secondary:hover { background: #ffd369; color: #000; }
+        .section { max-width: 1200px; margin: 80px auto; padding: 20px 8%; }
+        .section-title { font-size: 42px; font-weight: 700; margin-bottom: 50px; text-align: center; position: relative; }
+        .section-title::after { content: ''; display: block; width: 100px; height: 4px; background: linear-gradient(45deg,#ffd369,#ff9e53); margin: 20px auto 0; border-radius: 2px; }
+        .about-content, .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .about-text h3 { font-size: 28px; margin-bottom: 20px; color: #ffd369; }
+        .about-text p { line-height: 1.8; margin-bottom: 15px; opacity: 0.9; }
+        .highlight-box { background: rgba(255,211,105,0.1); border-left: 4px solid #ffd369; padding: 20px; margin: 20px 0; border-radius: 8px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+        .stat-card { background: rgba(255,255,255,0.05); padding: 25px; border-radius: 15px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+        .stat-card h4 { font-size: 36px; color: #ffd369; margin-bottom: 10px; }
+        .stat-card p { opacity: 0.8; }
+        .experience-card, .skill-category, .project-card, .education-item, .contact-info { background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+        .experience-card { padding: 40px; margin-bottom: 30px; }
+        .experience-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; gap: 20px; }
+        .experience-header h3 { font-size: 26px; color: #ffd369; margin-bottom: 5px; }
+        .company { font-size: 18px; opacity: 0.9; margin-bottom: 10px; }
+        .duration { background: rgba(255,211,105,0.2); padding: 8px 15px; border-radius: 20px; font-size: 14px; color: #ffd369; display: inline-block; }
+        .experience-card ul { list-style: none; padding-left: 0; }
+        .experience-card ul li { padding-left: 25px; margin-bottom: 12px; position: relative; line-height: 1.6; }
+        .experience-card ul li::before { content: '▹'; position: absolute; left: 0; color: #ffd369; font-size: 20px; }
+        .skills-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px,1fr)); gap: 25px; }
+        .skill-category { padding: 30px; }
+        .skill-category h3 { font-size: 20px; margin-bottom: 20px; color: #ffd369; display: flex; align-items: center; gap: 10px; }
+        .skill-tags, .tech-stack { display: flex; flex-wrap: wrap; gap: 12px; }
+        .skill-tag, .tech-badge { background: linear-gradient(135deg, rgba(255,211,105,0.2), rgba(255,158,83,0.15)); border-radius: 20px; font-size: 14px; font-weight: 600; border: 1.5px solid rgba(255,211,105,0.4); color: #ffe8b3; line-height: 1.4; }
+        .skill-tag { padding: 10px 18px; transition: all 0.3s ease; }
+        .skill-tag:hover { background: linear-gradient(135deg, rgba(255,211,105,0.35), rgba(255,158,83,0.25)); transform: translateY(-3px) scale(1.05); box-shadow: 0 5px 15px rgba(255,211,105,0.3); color: #fff; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px,1fr)); gap: 30px; }
+        .project-card { padding: 35px; transition: all 0.3s; position: relative; overflow: hidden; }
+        .project-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg,#ffd369,#ff9e53); transform: scaleX(0); transition: 0.3s; }
+        .project-card:hover::before { transform: scaleX(1); }
         .project-card:hover { transform: translateY(-10px); border-color: rgba(255,211,105,0.3); box-shadow: 0 15px 40px rgba(255,211,105,0.2); }
-        .project-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
-        .project-icon { font-size:32px; color:#ffd369; }
-        .project-card h3 { font-size:24px; margin-bottom:15px; }
-        .project-card p { line-height:1.7; opacity:0.9; margin-bottom:20px; }
-        .tech-stack { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
-        .tech-badge { background: linear-gradient(135deg, rgba(255,211,105,0.25), rgba(255,158,83,0.2)); padding:6px 14px; border-radius:15px; font-size:12px; font-weight:600; color:#ffe8b3; border:1px solid rgba(255,211,105,0.4); }
-        .project-links { display:flex; gap:15px; }
-        .project-link { padding:10px 20px; background: rgba(255,211,105,0.1); border:1px solid #ffd369; color:#ffd369; text-decoration:none; border-radius:8px; font-weight:600; transition:0.3s; display:inline-flex; align-items:center; gap:8px; }
-        .project-link:hover { background:#ffd369; color:#000; }
-
-        .education-timeline { position:relative; padding-left:40px; }
-        .education-timeline::before { content:''; position:absolute; left:0; top:0; height:100%; width:2px; background: linear-gradient(180deg,#ffd369,#ff9e53); }
-        .education-item { position:relative; margin-bottom:40px; background: rgba(255,255,255,0.05); padding:25px; border-radius:15px; border:1px solid rgba(255,255,255,0.1); }
-        .education-item::before { content:''; position:absolute; left:-47px; top:25px; width:12px; height:12px; background:#ffd369; border-radius:50%; border:3px solid #0f0c29; }
-        .education-item h3 { font-size:22px; color:#ffd369; margin-bottom:5px; }
-        .education-item .degree { font-size:18px; margin-bottom:10px; }
-        .education-item .duration { display:inline-block; background: rgba(255,211,105,0.2); padding:5px 12px; border-radius:15px; font-size:14px; margin-bottom:10px; }
-
-        .contact-content { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
-        .contact-info { background: rgba(255,255,255,0.05); padding:40px; border-radius:20px; border:1px solid rgba(255,255,255,0.1); }
-        .contact-item { display:flex; align-items:center; gap:20px; margin-bottom:25px; padding:20px; background: rgba(255,255,255,0.05); border-radius:12px; transition:0.3s; }
+        .project-icon { font-size: 32px; color: #ffd369; margin-bottom: 20px; }
+        .project-card h3 { font-size: 24px; margin-bottom: 15px; }
+        .project-card p { line-height: 1.7; opacity: 0.9; margin-bottom: 20px; }
+        .tech-badge { padding: 6px 14px; font-size: 12px; }
+        .project-links { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
+        .project-link { padding: 10px 20px; background: rgba(255,211,105,0.1); border: 1px solid #ffd369; color: #ffd369; text-decoration: none; border-radius: 8px; font-weight: 600; transition: 0.3s; display: inline-flex; align-items: center; gap: 8px; }
+        .project-link:hover { background: #ffd369; color: #000; }
+        .education-timeline { position: relative; padding-left: 40px; }
+        .education-timeline::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 2px; background: linear-gradient(180deg,#ffd369,#ff9e53); }
+        .education-item { position: relative; margin-bottom: 40px; padding: 25px; }
+        .education-item::before { content: ''; position: absolute; left: -47px; top: 25px; width: 12px; height: 12px; background: #ffd369; border-radius: 50%; border: 3px solid #0f0c29; }
+        .education-item h3 { font-size: 22px; color: #ffd369; margin-bottom: 5px; }
+        .education-item .degree { font-size: 18px; margin-bottom: 10px; }
+        .contact-info { padding: 40px; }
+        .contact-item { display: flex; align-items: center; gap: 20px; margin-bottom: 25px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 12px; transition: 0.3s; }
         .contact-item:hover { background: rgba(255,211,105,0.1); transform: translateX(10px); }
-        .contact-item i { font-size:28px; color:#ffd369; width:50px; height:50px; display:flex; align-items:center; justify-content:center; background: rgba(255,211,105,0.2); border-radius:50%; }
-        .contact-item a { color:#fff; text-decoration:none; transition:0.3s; }
-        .contact-item a:hover { color:#ffd369; }
-        .social-links { display:flex; gap:20px; margin-top:30px; }
-        .social-link { width:50px; height:50px; display:flex; align-items:center; justify-content:center; background: rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:50%; color:#fff; font-size:20px; text-decoration:none; transition:0.3s; }
-        .social-link:hover { background:#ffd369; color:#000; transform: translateY(-5px); }
-
-        footer { text-align:center; padding:30px 8%; background: rgba(15,12,41,0.8); border-top:1px solid rgba(255,255,255,0.1); margin-top:100px; }
-
-        @keyframes fadeIn { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
-
-        @media (max-width: 968px) {
-            .section { padding:20px 5%; }
-            nav { padding:15px 5%; }
-            .stats-grid { grid-template-columns: 1fr 1fr; }
-            .skills-container { grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); }
-        }
+        .contact-item i { font-size: 28px; color: #ffd369; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; background: rgba(255,211,105,0.2); border-radius: 50%; }
+        .contact-item a { color: #fff; text-decoration: none; transition: 0.3s; }
+        .contact-item a:hover { color: #ffd369; }
+        .social-links { display: flex; gap: 20px; margin-top: 30px; }
+        .social-link { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; color: #fff; font-size: 20px; text-decoration: none; transition: 0.3s; }
+        .social-link:hover { background: #ffd369; color: #000; transform: translateY(-5px); }
+        footer { text-align: center; padding: 30px 8%; background: rgba(15,12,41,0.8); border-top: 1px solid rgba(255,255,255,0.1); margin-top: 100px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 968px) { .section { padding: 20px 5%; } nav { padding: 15px 5%; } .stats-grid { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 768px) {
-            .menu-toggle { display:flex; }
-            .nav-links {
-                position: fixed; top:70px; right:-100%; width:70%; max-width:300px; height: calc(100vh - 70px);
-                background: rgba(10,10,10,0.98); backdrop-filter: blur(20px); flex-direction:column; padding:30px; border-left:1px solid rgba(255,255,255,0.1); transition:0.4s ease; box-shadow:-5px 0 30px rgba(0,0,0,0.5);
-            }
-            .nav-links.active { right:0; }
-            .nav-links a { margin:0; padding:15px 0; border-bottom:1px solid rgba(255,255,255,0.1); font-size:18px; }
-            .hero { padding:80px 5% 40px; min-height: calc(100vh - 70px); }
-            .hero-content h1 { font-size:36px; line-height:1.2; }
-            .hero-content .subtitle { font-size:18px; }
-            .hero-content p { font-size:16px; padding:0 10px; }
-            .cta-buttons { flex-direction:column; gap:15px; padding:0 20px; }
-            .btn { width:100%; justify-content:center; padding:12px 25px; }
-            .section-title { font-size:32px; }
-            .about-content, .contact-content { grid-template-columns:1fr; gap:30px; }
-            .about-text h3 { font-size:24px; }
-            .stats-grid { grid-template-columns: 1fr 1fr; gap:15px; }
-            .project-card, .skill-category, .contact-info { padding:25px; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .skills-container { grid-template-columns: 1fr; }
-            .education-timeline { padding-left:25px; }
-            .education-item::before { left:-32px; }
-            .contact-item { flex-direction:column; text-align:center; align-items:center; }
+            .menu-toggle { display: flex; }
+            .nav-links { position: fixed; top: 70px; right: -100%; width: 70%; max-width: 300px; height: calc(100vh - 70px); background: rgba(10,10,10,0.98); backdrop-filter: blur(20px); flex-direction: column; padding: 30px; border-left: 1px solid rgba(255,255,255,0.1); transition: 0.4s ease; box-shadow: -5px 0 30px rgba(0,0,0,0.5); }
+            .nav-links.active { right: 0; }
+            .nav-links a { margin: 0; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 18px; }
+            .hero { padding: 80px 5% 40px; min-height: calc(100vh - 70px); }
+            .hero-content h1 { font-size: 36px; line-height: 1.2; }
+            .hero-content .subtitle { font-size: 18px; }
+            .hero-content p { font-size: 16px; }
+            .cta-buttons { flex-direction: column; gap: 15px; padding: 0 20px; }
+            .btn { width: 100%; justify-content: center; padding: 12px 25px; }
+            .section-title { font-size: 32px; }
+            .about-content, .contact-content { grid-template-columns: 1fr; gap: 30px; }
+            .experience-header { flex-direction: column; }
+            .projects-grid, .skills-container { grid-template-columns: 1fr; }
+            .project-card, .skill-category, .contact-info, .experience-card { padding: 25px; }
+            .education-timeline { padding-left: 25px; }
+            .education-item::before { left: -32px; }
+            .contact-item { flex-direction: column; text-align: center; align-items: center; }
             .contact-item:hover { transform: translateY(-5px); }
-            .social-links { justify-content:center; }
-            footer { padding:25px 5%; font-size:14px; }
+            .social-links { justify-content: center; }
         }
-        @media (max-width:480px) {
-            .logo { font-size:24px; }
-            .hero-content h1 { font-size:28px; }
-            .hero-content .subtitle { font-size:16px; }
-            .hero-content p { font-size:14px; }
-            .section-title { font-size:28px; }
-            .stats-grid { grid-template-columns:1fr; }
-            .stat-card { padding:20px; }
-            .project-card, .skill-category, .contact-info { padding:20px; }
-            .tech-stack, .skill-tags { gap:8px; }
-            .tech-badge, .skill-tag { font-size:12px; padding:8px 12px; }
-            .project-links { flex-direction:column; gap:10px; }
-            .project-link { width:100%; justify-content:center; }
-            .education-item h3 { font-size:18px; }
-        }
+        @media (max-width: 480px) { .logo { font-size: 24px; } .hero-content h1 { font-size: 28px; } .section-title { font-size: 28px; } .stats-grid { grid-template-columns: 1fr; } .tech-badge, .skill-tag { font-size: 12px; padding: 8px 12px; } .project-links { flex-direction: column; } .project-link { width: 100%; justify-content: center; } }
     </style>
 </head>
 <body>
-    <div class="bg-animation">
-        <span></span><span></span><span></span><span></span>
-    </div>
+    <div class="bg-animation"><span></span><span></span><span></span><span></span></div>
 
     <nav>
         <div class="logo">Dasharath</div>
-        <div class="menu-toggle" id="menuToggle">
-            <span></span><span></span><span></span>
-        </div>
+        <div class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" role="button" tabindex="0"><span></span><span></span><span></span></div>
         <div class="nav-links" id="navLinks">
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
+            <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
         </div>
     </nav>
 
     <section class="hero">
         <div class="hero-content">
             <h1>Dasharath Yadav</h1>
-            <p class="subtitle">Full Stack Java Developer</p>
-            <p>Technical Support Executive transitioning to software development with hands-on experience in banking systems, Spring Boot, React.js, and production environments. Combining technical expertise with real-world problem-solving skills.</p>
+            <p class="subtitle">Java Backend Developer | Spring Boot | REST APIs | Banking & FinTech</p>
+            <p>Backend-focused Java Developer with 1.5+ years of Banking & FinTech experience. Skilled in Java, Spring Boot, REST APIs, JWT authentication, Hibernate, MySQL, UPI systems, release validation, log analysis, and production support.</p>
             <div class="cta-buttons">
-                <a href="#projects" class="btn btn-primary">
-                    <i class="fas fa-code"></i> View Projects
-                </a>
-                <a href="https://1drv.ms/b/c/77e2c0ea4ba2fc0b/IQAR9JYDtuqHR4tZ0B1pJNIlAU6_ukq-_8-zTG08qc6RnZc?e=dQ9pqS" target="_blank" class="btn btn-secondary">
-                    <i class="fas fa-download"></i> Download Resume
-                </a>
-                <a href="#contact" class="btn btn-secondary">
-                    <i class="fas fa-envelope"></i> Get In Touch
-                </a>
+                <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> View Projects</a>
+                <a href="https://1drv.ms/b/c/77e2c0ea4ba2fc0b/IQA9CjZTQZJhSoQJJSvh2st1AS_lfIX-dAkI7IUL7sffuEc?e=0Pffj5" target="_blank" rel="noopener" class="btn btn-secondary"><i class="fas fa-download"></i> Download Resume</a>
+                <a href="#contact" class="btn btn-secondary"><i class="fas fa-envelope"></i> Get In Touch</a>
             </div>
         </div>
     </section>
@@ -302,368 +157,102 @@
         <h2 class="section-title">About Me</h2>
         <div class="about-content">
             <div class="about-text">
-                <h3>Bridging Support Experience with Development Skills</h3>
-                <p>I'm a passionate developer currently working as a Technical Support Executive at Saraswat Infotech, where I manage production deployments for Mobile Banking and UPI applications. This unique position has given me invaluable insights into software delivery, system architecture, and real-world application support.</p>
-                <div class="highlight-box">
-                    <p><strong>Career Objective:</strong> Seeking Java Developer role to leverage technical skills, banking domain knowledge, and production support experience to contribute to innovative software development projects.</p>
-                </div>
-                <p>My hands-on experience with digital banking systems combined with strong programming skills in Java, Spring Boot, and React.js makes me uniquely positioned to build robust, production-ready applications.</p>
+                <h3>Backend Developer with Real Production Experience</h3>
+                <p>I am a Java Backend Developer focused on Spring Boot APIs, authentication, database integration, and clean backend architecture. My current Banking & FinTech work gives me practical exposure to production releases, incident tracking, log analysis, API testing, and release validation.</p>
+                <div class="highlight-box"><p><strong>Career Objective:</strong> Seeking Java Backend Developer roles where I can use Spring Boot, REST APIs, MySQL, JWT, Hibernate, and Banking domain knowledge to build reliable backend systems.</p></div>
+                <p>My profile combines backend project implementation with real production support experience, making me ready for teams working on fintech systems, internal tools, dashboard backends, and Spring Boot API services.</p>
             </div>
             <div class="stats-grid">
-                <div class="stat-card">
-                    <h4>1+</h4>
-                    <p>Years in Banking Tech</p>
-                </div>
-                <div class="stat-card">
-                    <h4>4</h4>
-                    <p>GitHub Projects</p>
-                </div>
-                <div class="stat-card">
-                    <h4>100%</h4>
-                    <p>Deployment Success Rate</p>
-                </div>
-                <div class="stat-card">
-                    <h4>8.04</h4>
-                    <p>CGPA (B.Tech CSE)</p>
-                </div>
+                <div class="stat-card"><h4>1.5+</h4><p>Years Banking & FinTech</p></div>
+                <div class="stat-card"><h4>4</h4><p>Backend / Full Stack Projects</p></div>
+                <div class="stat-card"><h4>0</h4><p>Critical Deployment Failures</p></div>
+                <div class="stat-card"><h4>8.04</h4><p>CGPA - B.Tech CSE</p></div>
             </div>
         </div>
     </section>
 
     <section id="experience" class="section">
         <h2 class="section-title">Professional Experience</h2>
-        
         <div class="experience-card">
             <div class="experience-header">
-                <div>
-                    <h3>Technical Support Executive - Mobile Banking & UPI Team</h3>
-                    <p class="company">Saraswat Infotech Pvt. Ltd., Navi Mumbai</p>
-                </div>
+                <div><h3>Application Support Engineer - Banking & FinTech</h3><p class="company">Saraswat Infotech Pvt. Ltd., Navi Mumbai</p></div>
                 <span class="duration">Nov 2024 - Present</span>
             </div>
-            
             <ul>
-                <li>Manage end-to-end release deployments for Mobile Banking and UPI applications with 100% success rate and zero critical incidents</li>
-                <li>Coordinate with bank employees, developers, and QA teams to resolve production issues in banking super app serving multiple services</li>
-                <li>Perform server maintenance, apply patches, and monitor system health ensuring 99.9% uptime</li>
-                <li>Reduced average incident resolution time by 30% through proactive monitoring and quick troubleshooting</li>
-                <li>Created comprehensive documentation for common issues, reducing repeat incidents by 25%</li>
-                <li>Gained hands-on knowledge of RTGS, NEFT, NACH, Internet Banking, and ATM systems</li>
-                <li>Generate detailed performance reports for stakeholders on application performance and incident tracking</li>
+                <li>Managed and validated production releases for Mobile Banking and UPI applications in a Banking/FinTech environment.</li>
+                <li>Supported enterprise banking systems including UPI, RTGS, NEFT, NACH, Internet Banking, and ATM services.</li>
+                <li>Performed log analysis, issue validation, root cause analysis, incident tracking, and production support coordination.</li>
+                <li>Collaborated with development and QA teams during deployment, release validation, and post-deployment monitoring.</li>
+                <li>Executed production validation activities with zero critical deployment failures and improved issue handling through proactive monitoring.</li>
             </ul>
-
-            <div class="tech-stack" style="margin-top: 20px;">
-                <span class="tech-badge">Mobile Banking</span>
-                <span class="tech-badge">UPI</span>
-                <span class="tech-badge">Production Support</span>
-                <span class="tech-badge">Release Management</span>
-                <span class="tech-badge">System Monitoring</span>
-                <span class="tech-badge">Incident Resolution</span>
-            </div>
+            <div class="tech-stack" style="margin-top: 20px;"><span class="tech-badge">Mobile Banking</span><span class="tech-badge">UPI</span><span class="tech-badge">RTGS/NEFT</span><span class="tech-badge">NACH</span><span class="tech-badge">Log Analysis</span><span class="tech-badge">RCA</span><span class="tech-badge">Release Validation</span><span class="tech-badge">Production Support</span></div>
         </div>
     </section>
 
     <section id="skills" class="section">
         <h2 class="section-title">Technical Skills</h2>
-        
         <div class="skills-container">
-            <div class="skill-category">
-                <h3><i class="fas fa-code"></i> Backend Development</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Java</span>
-                    <span class="skill-tag">Spring Boot</span>
-                    <span class="skill-tag">Spring Framework</span>
-                    <span class="skill-tag">Hibernate</span>
-                    <span class="skill-tag">REST APIs</span>
-                    <span class="skill-tag">Node.js</span>
-                    <span class="skill-tag">Express.js</span>
-                    <span class="skill-tag">JWT Auth</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3><i class="fas fa-laptop-code"></i> Frontend Development</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">React.js</span>
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">HTML5</span>
-                    <span class="skill-tag">CSS3</span>
-                    <span class="skill-tag">Bootstrap</span>
-                    <span class="skill-tag">Responsive Design</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3><i class="fas fa-database"></i> Databases</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">MySQL</span>
-                    <span class="skill-tag">MongoDB</span>
-                    <span class="skill-tag">DBMS</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3><i class="fas fa-tools"></i> Tools & Technologies</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Git/GitHub</span>
-                    <span class="skill-tag">Docker</span>
-                    <span class="skill-tag">Postman</span>
-                    <span class="skill-tag">VS Code</span>
-                    <span class="skill-tag">IntelliJ IDEA</span>
-                    <span class="skill-tag">Eclipse</span>
-                    <span class="skill-tag">Maven</span>
-                    <span class="skill-tag">npm</span>
-                    <span class="skill-tag">AWS S3</span>
-                    <span class="skill-tag">IIS</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3><i class="fas fa-university"></i> Banking Domain</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Mobile Banking</span>
-                    <span class="skill-tag">UPI</span>
-                    <span class="skill-tag">RTGS/NEFT</span>
-                    <span class="skill-tag">NACH</span>
-                    <span class="skill-tag">Internet Banking</span>
-                    <span class="skill-tag">ATM Systems</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3><i class="fas fa-brain"></i> Core Concepts</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">DSA</span>
-                    <span class="skill-tag">OOP</span>
-                    <span class="skill-tag">MVC Architecture</span>
-                    <span class="skill-tag">Microservices</span>
-                    <span class="skill-tag">Deployment</span>
-                </div>
-            </div>
+            <div class="skill-category"><h3><i class="fas fa-code"></i> Backend Development</h3><div class="skill-tags"><span class="skill-tag">Java</span><span class="skill-tag">Spring Boot</span><span class="skill-tag">Spring Security</span><span class="skill-tag">Hibernate</span><span class="skill-tag">REST APIs</span><span class="skill-tag">JWT</span><span class="skill-tag">Microservices</span></div></div>
+            <div class="skill-category"><h3><i class="fas fa-database"></i> Databases</h3><div class="skill-tags"><span class="skill-tag">MySQL</span><span class="skill-tag">MongoDB</span><span class="skill-tag">SQL</span><span class="skill-tag">Schema Design</span></div></div>
+            <div class="skill-category"><h3><i class="fas fa-laptop-code"></i> Frontend</h3><div class="skill-tags"><span class="skill-tag">React.js</span><span class="skill-tag">JavaScript</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">Bootstrap</span></div></div>
+            <div class="skill-category"><h3><i class="fas fa-tools"></i> Tools</h3><div class="skill-tags"><span class="skill-tag">Git</span><span class="skill-tag">GitHub</span><span class="skill-tag">Maven</span><span class="skill-tag">Docker</span><span class="skill-tag">Postman</span><span class="skill-tag">AWS S3</span><span class="skill-tag">IntelliJ IDEA</span><span class="skill-tag">VS Code</span></div></div>
+            <div class="skill-category"><h3><i class="fas fa-university"></i> Banking Domain</h3><div class="skill-tags"><span class="skill-tag">UPI</span><span class="skill-tag">RTGS</span><span class="skill-tag">NEFT</span><span class="skill-tag">NACH</span><span class="skill-tag">Internet Banking</span><span class="skill-tag">ATM Systems</span></div></div>
+            <div class="skill-category"><h3><i class="fas fa-brain"></i> Core CS & Strengths</h3><div class="skill-tags"><span class="skill-tag">OOP</span><span class="skill-tag">DSA</span><span class="skill-tag">DBMS</span><span class="skill-tag">SDLC</span><span class="skill-tag">MVC</span><span class="skill-tag">Authentication</span><span class="skill-tag">Authorization</span><span class="skill-tag">Debugging</span></div></div>
         </div>
     </section>
 
     <section id="projects" class="section">
         <h2 class="section-title">Featured Projects</h2>
-        
         <div class="projects-grid">
-
-            <div class="project-card">
-                <div class="project-header">
-                    <i class="fas fa-shopping-cart project-icon"></i>
-                </div>
-                <h3>ShopEase – E-commerce Frontend</h3>
-                <p>Fully responsive e-commerce frontend built with React.js featuring product listing, category filtering, search functionality, cart system, and smooth navigation. Hosted or deployable to AWS S3 for static hosting and integrated with REST APIs for product & user data.</p>
-                <div class="tech-stack">
-                    <span class="tech-badge">React.js</span>
-                    <span class="tech-badge">JavaScript</span>
-                    <span class="tech-badge">REST API</span>
-                    <span class="tech-badge">React Router</span>
-                    <span class="tech-badge">CSS/Tailwind</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://shop-ease-pied.vercel.app/" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Live App
-                    </a>
-                    <a href="https://github.com/Dashrath2209/ShopEase-Frontend" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <i class="fas fa-shopping-cart project-icon"></i>
-                </div>
-                <h3>E-Commerce System</h3>
-                <p>Full-featured Spring Boot E-commerce API with JWT authentication, product catalog, shopping cart, order management, and role-based user system integrated with MySQL database.</p>
-                <div class="tech-stack">
-                    <span class="tech-badge">Spring Boot</span>
-                    <span class="tech-badge">JWT</span>
-                    <span class="tech-badge">MySQL</span>
-                    <span class="tech-badge">REST API</span>
-                    <span class="tech-badge">Hibernate</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/Dashrath2209/Shop-Ease-Backend" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                </div>
-            </div>
-            
-            <div class="project-card">
-                <div class="project-header">
-                    <i class="fas fa-blog project-icon"></i>
-                </div>
-                <h3>Blog Article Management System</h3>
-                <p>Complete blog management platform with JWT authentication, role-based access control, CRUD operations, and Docker containerization. Features comprehensive article management with comments and user authorization.</p>
-                <div class="tech-stack">
-                    <span class="tech-badge">Spring Boot</span>
-                    <span class="tech-badge">JWT</span>
-                    <span class="tech-badge">Hibernate</span>
-                    <span class="tech-badge">MySQL</span>
-                    <span class="tech-badge">Docker</span>
-                    <span class="tech-badge">REST API</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/Dashrath2209/BLOG-ARTICLE-MANAGEMENT-SYSTEM" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <i class="fas fa-users project-icon"></i>
-                </div>
-                <h3>Employee Management System</h3>
-                <p>CRUD-based employee management application using Spring Boot with RESTful APIs, MySQL integration, and comprehensive service-layer validation for enterprise-level data management.</p>
-                <div class="tech-stack">
-                    <span class="tech-badge">Spring Boot</span>
-                    <span class="tech-badge">MySQL</span>
-                    <span class="tech-badge">REST API</span>
-                    <span class="tech-badge">CRUD</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/Dashrath2209/employee-management-system" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                </div>
-            </div>
-
+            <div class="project-card"><i class="fas fa-server project-icon"></i><h3>ShopEase Backend</h3><p>Scalable Spring Boot REST API for product, category, cart, and user management using layered Controller-Service-Repository architecture.</p><div class="tech-stack"><span class="tech-badge">Java</span><span class="tech-badge">Spring Boot</span><span class="tech-badge">Spring Security</span><span class="tech-badge">JWT</span><span class="tech-badge">Hibernate</span><span class="tech-badge">MySQL</span></div><div class="project-links"><a href="https://github.com/Dashrath2209/Shop-Ease-Backend" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> GitHub</a></div></div>
+            <div class="project-card"><i class="fas fa-blog project-icon"></i><h3>Blog Article Management System</h3><p>Secure CRUD API with JWT authentication, authorization, MySQL integration, Docker containerization, and clean layered backend structure.</p><div class="tech-stack"><span class="tech-badge">Spring Boot</span><span class="tech-badge">JWT</span><span class="tech-badge">Docker</span><span class="tech-badge">MySQL</span><span class="tech-badge">REST API</span></div><div class="project-links"><a href="https://github.com/Dashrath2209/BLOG-ARTICLE-MANAGEMENT-SYSTEM" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> GitHub</a></div></div>
+            <div class="project-card"><i class="fas fa-shopping-cart project-icon"></i><h3>ShopEase Frontend</h3><p>Responsive e-commerce UI with product listing, category filtering, search, product details, and cart flow integrated with REST APIs.</p><div class="tech-stack"><span class="tech-badge">React.js</span><span class="tech-badge">REST APIs</span><span class="tech-badge">React Router</span><span class="tech-badge">Context API</span><span class="tech-badge">Responsive UI</span></div><div class="project-links"><a href="https://shop-ease-pied.vercel.app/" target="_blank" rel="noopener" class="project-link"><i class="fas fa-external-link-alt"></i> Live App</a><a href="https://github.com/Dashrath2209/ShopEase-Frontend" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> GitHub</a></div></div>
+            <div class="project-card"><i class="fas fa-users project-icon"></i><h3>Employee Management System</h3><p>Core Java console application demonstrating OOP concepts, collections, validation, modular code structure, and basic employee data operations.</p><div class="tech-stack"><span class="tech-badge">Core Java</span><span class="tech-badge">OOP</span><span class="tech-badge">Collections</span><span class="tech-badge">Validation</span></div><div class="project-links"><a href="https://github.com/Dashrath2209/employee-management-system" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> GitHub</a></div></div>
         </div>
     </section>
 
     <section id="education" class="section">
         <h2 class="section-title">Education & Certifications</h2>
-        
         <div class="education-timeline">
-            <div class="education-item">
-                <h3>Bharati Vidyapeeth's College of Engineering</h3>
-                <p class="degree">B.Tech in Computer Science and Engineering</p>
-                <span class="duration">2021 - 2024</span>
-                <p>CGPA: 8.04 | Kolhapur, Maharashtra</p>
-            </div>
-
-            <div class="education-item">
-                <h3>Java Full Stack Developer</h3>
-                <p class="degree">Orchid Training Institute</p>
-                <span class="duration">2023 - 2024</span>
-                <p>Comprehensive training covering: Java, Spring Boot, Spring Framework, Node.js, Express.js, MongoDB, MySQL, HTML, CSS, Bootstrap, JavaScript</p>
-            </div>
-
-            <div class="education-item">
-                <h3>Full Stack Web Developer</h3>
-                <p class="degree">Internshala Certified</p>
-                <span class="duration">Aug - Oct 2023</span>
-                <p>8-week intensive course covering HTML, CSS, Bootstrap, JS, React, PHP, DBMS</p>
-            </div>
-
-            <div class="education-item">
-                <h3>SGM, Karad</h3>
-                <p class="degree">Higher Secondary Certificate (HSC)</p>
-                <span class="duration">2019 - 2020</span>
-                <p>Score: 63.69% | MHT-CET: 80.93 (TFWS Quota Admission)</p>
-            </div>
+            <div class="education-item"><h3>Bharati Vidyapeeth's College of Engineering</h3><p class="degree">B.Tech - Computer Science & Engineering</p><span class="duration">2021 - 2024</span><p>CGPA: 8.04 | Kolhapur, Maharashtra</p></div>
+            <div class="education-item"><h3>Java Full Stack Developer</h3><p class="degree">Orchid Training Institute</p><span class="duration">2023 - 2024</span><p>Training in Java, Spring Boot, Spring Framework, Node.js, Express.js, MongoDB, MySQL, HTML, CSS, Bootstrap, and JavaScript.</p></div>
+            <div class="education-item"><h3>Full Stack Web Developer</h3><p class="degree">Internshala Certified</p><span class="duration">Aug - Oct 2023</span><p>8-week course covering HTML, CSS, Bootstrap, JavaScript, React, PHP, and DBMS.</p></div>
+            <div class="education-item"><h3>Achievements</h3><p class="degree">Code Fusion 2K24 - 2nd Place</p><span class="duration">2024</span><p>Research Publication: Bus Tracking System, NCETET 2024.</p></div>
         </div>
     </section>
 
     <section id="contact" class="section">
         <h2 class="section-title">Get In Touch</h2>
-        
         <div class="contact-content">
             <div class="contact-info">
                 <h3 style="margin-bottom:30px; font-size:28px;">Let's Connect</h3>
-                
-                <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <div>
-                        <strong>Email</strong>
-                        <p><a href="mailto:dyadavdv2020@gmail.com">dyadavdv2020@gmail.com</a></p>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <div>
-                        <strong>Phone</strong>
-                        <p><a href="tel:+919588482002">+91 95884 82002</a></p>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <div>
-                        <strong>Location</strong>
-                        <p>Juinagar, Navi Mumbai, Maharashtra</p>
-                    </div>
-                </div>
-
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/dasharath-yadav-092b18276" target="_blank" class="social-link">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="https://github.com/Dashrath2209" target="_blank" class="social-link">
-                        <i class="fab fa-github"></i>
-                    </a>
-                </div>
+                <div class="contact-item"><i class="fas fa-envelope"></i><div><strong>Email</strong><p><a href="mailto:dyadavdv2020@gmail.com">dyadavdv2020@gmail.com</a></p></div></div>
+                <div class="contact-item"><i class="fas fa-phone"></i><div><strong>Phone</strong><p><a href="tel:+919588482002">+91 95884 82002</a></p></div></div>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><strong>Location</strong><p>Navi Mumbai, Maharashtra</p></div></div>
+                <div class="social-links"><a href="https://www.linkedin.com/in/dasharath-yadav-092b18276" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="https://github.com/Dashrath2209" target="_blank" rel="noopener" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a></div>
             </div>
-
             <div class="about-text">
-                <h3>Why Work With Me?</h3>
+                <h3>Why Hire Me?</h3>
                 <ul style="list-style: none; padding: 0;">
-                    <li style="padding:15px 0; border-bottom:1px solid rgba(255,255,255,0.1);">
-                        <i class="fas fa-check-circle" style="color:#ffd369; margin-right:10px;"></i>
-                        Unique combination of banking domain expertise and development skills
-                    </li>
-                    <li style="padding:15px 0; border-bottom:1px solid rgba(255,255,255,0.1);">
-                        <i class="fas fa-check-circle" style="color:#ffd369; margin-right:10px;"></i>
-                        Hands-on production environment experience rare among junior developers
-                    </li>
-                    <li style="padding:15px 0; border-bottom:1px solid rgba(255,255,255,0.1);">
-                        <i class="fas fa-check-circle" style="color:#ffd369; margin-right:10px;"></i>
-                        Active GitHub portfolio demonstrating practical coding abilities
-                    </li>
-                    <li style="padding:15px 0; border-bottom:1px solid rgba(255,255,255,0.1);">
-                        <i class="fas fa-check-circle" style="color:#ffd369; margin-right:10px;"></i>
-                        Understanding of complete software delivery lifecycle
-                    </li>
-                    <li style="padding:15px 0;">
-                        <i class="fas fa-check-circle" style="color:#ffd369; margin-right:10px;"></i>
-                        Strong problem-solving skills backed by real-world incident resolution
-                    </li>
+                    <li style="padding:15px 0; border-bottom:1px solid rgba(255,255,255,0.1);"><i class="fas fa-check-circle" style="color:#ffd369; margin-right:10px;"></i>Strong Java, Spring Boot, REST API, JWT, Hibernate, and MySQL project implementation.</li>
+                    <li style="padding:15px 0; border-bottom:1px solid rgba(255,255,255,0.1);"><i class="fas fa-check-circle" style="color:#ffd369; margin-right:10px;"></i>Banking-domain exposure with UPI, RTGS, NEFT, NACH, Internet Banking, and ATM systems.</li>
+                    <li style="padding:15px 0; border-bottom:1px solid rgba(255,255,255,0.1);"><i class="fas fa-check-circle" style="color:#ffd369; margin-right:10px;"></i>Production release validation, incident handling, log analysis, and RCA experience.</li>
+                    <li style="padding:15px 0;"><i class="fas fa-check-circle" style="color:#ffd369; margin-right:10px;"></i>Ready to discuss Java, Spring Boot, SQL, REST API design, authentication, debugging, and deployment checks.</li>
                 </ul>
             </div>
         </div>
     </section>
 
-    <footer>
-        <p>&copy; 2024 Dasharath Yadav. All rights reserved.</p>
-        <p style="margin-top:10px; opacity:0.8;">Built with passion for Full Stack Development</p>
-    </footer>
+    <footer><p>&copy; 2026 Dasharath Yadav. All rights reserved.</p><p style="margin-top:10px; opacity:0.8;">Built for Java Backend Developer opportunities</p></footer>
 
     <script>
         const menuToggle = document.getElementById('menuToggle');
         const navLinks = document.getElementById('navLinks');
-
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            navLinks.classList.toggle('active');
-        });
-
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('active');
-                navLinks.classList.remove('active');
-            });
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!menuToggle.contains(e.target) && !navLinks.contains(e.target)) {
-                menuToggle.classList.remove('active');
-                navLinks.classList.remove('active');
-            }
-        });
+        function toggleMenu() { menuToggle.classList.toggle('active'); navLinks.classList.toggle('active'); }
+        menuToggle.addEventListener('click', toggleMenu);
+        menuToggle.addEventListener('keypress', (e) => { if (e.key === 'Enter') toggleMenu(); });
+        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => { menuToggle.classList.remove('active'); navLinks.classList.remove('active'); }));
+        document.addEventListener('click', (e) => { if (!menuToggle.contains(e.target) && !navLinks.contains(e.target)) { menuToggle.classList.remove('active'); navLinks.classList.remove('active'); } });
     </script>
 </body>
 </html>
